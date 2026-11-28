@@ -59,23 +59,24 @@
 }
 
 [data-theme="light"] {
-  --bg: #ffffff;
-  --bg-alt: #f8fafc;
-  --surface: #f1f5f9;
-  --surface-2: #e2e8f0;
-  --surface-hover: #cbd5e1;
-  --line: #cbd5e1;
-  --line-strong: #94a3b8;
+  /* Ocean Blue Light Theme */
+  --bg: #f3f8fd;
+  --bg-alt: #e9f2fb;
+  --surface: #e1edf9;
+  --surface-2: #d2e3f5;
+  --surface-hover: #bfd6ef;
+  --line: #c7dbf0;
+  --line-strong: #8fb0d6;
   
-  --text: #0f172a;
-  --text-bright: #000000;
-  --muted: #475569;
+  --text: #0b2545;
+  --text-bright: #061a33;
+  --muted: #47617f;
   
-  --gov-blue: #0369a1;
-  --plant: #15803d;
-  --plant-glow: rgba(21, 128, 61, 0.15);
-  --water: #0284c7;
-  --water-glow: rgba(2, 132, 199, 0.15);
+  --gov-blue: #1d4ed8;
+  --plant: #047857;
+  --plant-glow: rgba(4, 120, 87, 0.15);
+  --water: #0e7490;
+  --water-glow: rgba(14, 116, 144, 0.15);
   --clay: #c2410c;
   --ok: #15803d;
   --warn: #b45309;
@@ -127,7 +128,7 @@ body {
 }
 
 [data-theme="light"] .site-header {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(243, 248, 253, 0.92);
 }
 
 .header-inner {
@@ -1460,8 +1461,38 @@ body {
 }
 
 [data-theme="light"] .site-footer {
-  background: #f1f5f9;
+  background: #e1edf9;
 }
+
+[data-theme="light"] .btn-primary {
+  color: #ffffff;
+}
+[data-theme="light"] .btn-primary:hover {
+  background: #059669;
+}
+
+/* Keep the 3D viewer dark in light mode so its controls stay readable */
+[data-theme="light"] .hero-cad-topbar,
+[data-theme="light"] .three-canvas-wrapper,
+[data-theme="light"] .video-bottom-controls {
+  --bg: #06142a;
+  --bg-alt: #0a1c38;
+  --surface: #0e2444;
+  --surface-2: #132d52;
+  --surface-hover: #1a3864;
+  --line: #1e3a63;
+  --line-strong: #2b4d7f;
+  --text: #e2ecf8;
+  --text-bright: #ffffff;
+  --muted: #93a9c6;
+  --gov-blue: #3b82f6;
+  --plant: #34d399;
+  --plant-glow: rgba(52, 211, 153, 0.2);
+  --water: #22d3ee;
+  --water-glow: rgba(34, 211, 238, 0.22);
+  --clay: #fb923c;
+}
+
 
 .footer-top {
   display: grid;
