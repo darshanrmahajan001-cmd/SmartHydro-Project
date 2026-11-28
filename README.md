@@ -309,6 +309,15 @@ This project and its accompanying SolidWorks CAD models, schematics, and code ar
 
 ---
 
+## 🎬 Working System Demo Video
+Click the picture to play the demo: plants growing in the rig, the reservoir and sensor wiring, and the ESP32 serial monitor output (18 s).
+
+[![SmartHydro working system demo](assets/video/smarthydro_working_demo_poster.jpg)](assets/video/smarthydro_working_demo.mp4)
+
+▶ [Watch on the website](https://darshanrmahajan001-cmd.github.io/SmartHydro-Project/#journey)
+
+---
+
 ## 📸 Project Photo Log
 Workshop, prototype and SolidWorks screenshots added by **Darshan Mahajan** (Group 18).
 

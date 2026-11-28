@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1703,6 +1703,21 @@ body {
   }
 }
 
+
+/* Working-system demo video (Step 08) */
+.demo-video-box {
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line-strong);
+}
+.demo-video-box video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 848 / 478;
+  background: #000;
+}
 </style>
 
   <!-- Three.js & OrbitControls for 3D Model Video -->
@@ -2147,6 +2162,24 @@ body {
               <div class="workshop-photo-box" onclick="openLightbox('assets/images/workshop_full_rig_assembled.jpg', 'Full hydroponic rig assembled on frame with hose routing at Sanjivani College Campus')">
                 <img src="assets/images/workshop_full_rig_assembled.jpg" alt="Completed rig assembled on stand" loading="lazy">
                 <span class="zoom-badge">🔍 View Workshop Photo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 08: Working System Demo Video -->
+          <div class="timeline-item">
+            <div class="timeline-marker">08</div>
+            <div class="timeline-content card">
+              <div class="timeline-header">
+                <span class="step-tag">FINAL RESULT</span>
+                <h3>Working System Demo: Plants Growing &amp; Live Sensor Readings</h3>
+              </div>
+              <p>The completed SmartHydro rig in operation: plants growing in the net cups across the tiers, the reservoir with the pump and sensor wiring, and the ESP32 serial monitor streaming water-level, moisture, temperature and pump status.</p>
+              <div class="demo-video-box">
+                <video controls preload="metadata" playsinline poster="assets/video/smarthydro_working_demo_poster.jpg">
+                  <source src="assets/video/smarthydro_working_demo.mp4" type="video/mp4">
+                  Your browser does not support HTML5 video. <a href="assets/video/smarthydro_working_demo.mp4">Download the demo video</a>.
+                </video>
               </div>
             </div>
           </div>
@@ -3413,7 +3446,7 @@ function initThemeToggle() {
   const themeToggle = document.getElementById('themeToggle');
   const html = document.documentElement;
   
-  const savedTheme = localStorage.getItem('smarthydro-theme') || 'dark';
+  const savedTheme = localStorage.getItem('smarthydro-theme-v2') || 'light';
   html.setAttribute('data-theme', savedTheme);
   
   if (themeToggle) {
@@ -3421,7 +3454,7 @@ function initThemeToggle() {
       const current = html.getAttribute('data-theme');
       const target = current === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', target);
-      localStorage.setItem('smarthydro-theme', target);
+      localStorage.setItem('smarthydro-theme-v2', target);
     });
   }
 }
