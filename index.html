@@ -1718,6 +1718,45 @@ body {
   aspect-ratio: 848 / 478;
   background: #000;
 }
+
+/* Top-bar poster download button (outlined twin of CAD Files) */
+.btn-header-poster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--plant);
+  border: 1.5px solid var(--plant);
+  font-weight: 700;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  padding: calc(0.45rem - 1.5px) 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-header-poster:hover {
+  background: var(--plant-glow);
+  transform: translateY(-1px);
+}
+[data-theme="light"] .btn-header-cad {
+  color: #ffffff;
+}
+/* Poster item lives in the collapsed menu on small screens */
+.nav-links .nav-poster-mobile { display: none; }
+@media (max-width: 820px) {
+  .nav-links.open .nav-poster-mobile { display: block; font-weight: 700; color: var(--plant); }
+}
+@media (max-width: 600px) {
+  .btn-header-poster { display: none; }
+  .brand-meta { display: none; }
+  .btn-header-cad { white-space: nowrap; padding: 0.45rem 0.6rem; }
+  .header-actions { gap: 0.35rem; }
+}
+
+@media (max-width: 380px) {
+  .btn-header-cad svg { display: none; }
+}
 </style>
 
   <!-- Three.js & OrbitControls for 3D Model Video -->
@@ -1750,9 +1789,14 @@ body {
         <a href="#3d-work" class="nav-link">7. 3D Work</a>
         <a href="#laser-work" class="nav-link">8. Laser Cutting</a>
         <a href="#gallery" class="nav-link">9. Unified Gallery</a>
+        <a href="poster/SmartHydro_Poster_A1.pdf" class="nav-link nav-poster-mobile" download="SmartHydro_Poster_A1.pdf">📄 Download Poster (PDF)</a>
       </nav>
 
       <div class="header-actions">
+        <a href="poster/SmartHydro_Poster_A1.pdf" class="btn-header-poster" download="SmartHydro_Poster_A1.pdf" title="Download the A1 project poster (PDF)" aria-label="Download project poster (PDF)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="11"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span class="btn-label">Poster</span>
+        </a>
         <a href="#downloads" class="btn-header-cad">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           CAD Files
