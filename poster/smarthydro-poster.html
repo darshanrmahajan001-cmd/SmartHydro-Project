@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartHydro Poster (A1) - Group 18, Sanjivani University</title>
+<style>
+/* Local web fonts (Google Fonts, SIL Open Font License) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/Inter-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/Inter-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/Inter-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/Inter-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/Inter-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/Inter-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/Inter-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/Inter-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/JetBrainsMono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(fonts/JetBrainsMono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/JetBrainsMono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/JetBrainsMono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/JetBrainsMono-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/JetBrainsMono-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/SpaceGrotesk-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(fonts/SpaceGrotesk-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/SpaceGrotesk-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(fonts/SpaceGrotesk-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/SpaceGrotesk-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(fonts/SpaceGrotesk-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* A1 portrait: 594 x 841 mm = 2245 x 3179 CSS px at 96 dpi */
+@page { size: 594mm 841mm; margin: 0; }
+
+:root {
+  --ink: #0b2545;
+  --muted: #47617f;
+  --accent: #047857;      /* plant green */
+  --water: #0e7490;       /* water teal */
+  --riser: #ea7a1f;       /* orange supply hose */
+  --line: #c7dbf0;
+  --soft: #eef5fc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 2245px;
+  height: 3179px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 34px;
+  line-height: 1.36;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  position: relative;
+  width: 2245px;
+  height: 3179px;
+  padding: 64px 95px 50px;
+  border: 4px solid #9bb3cf;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+.kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 38px;
+  letter-spacing: 3px;
+  color: var(--water);
+  font-weight: 500;
+}
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 132px;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-top: 22px;
+}
+h1 .brand { color: var(--accent); }
+h1 .sub { display: block; font-size: 80px; margin-top: 12px; line-height: 1.08; }
+.title-rule { border: 0; border-top: 4px solid var(--ink); margin: 26px 0 18px; opacity: 0.8; }
+.team { font-size: 38px; }
+.team b { font-weight: 700; }
+.team .meta { color: var(--muted); margin-top: 6px; }
+
+/* ---------- Section headings ---------- */
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+h2 .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 40px;
+  color: var(--accent);
+  margin-right: 14px;
+  font-weight: 500;
+}
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 30px;
+  border: 3px solid var(--water);
+  color: var(--water);
+  padding: 2px 14px;
+  border-radius: 6px;
+  float: right;
+  margin-top: 12px;
+}
+
+/* ---------- Grid rows ---------- */
+.row { display: grid; gap: 60px; margin-top: 34px; }
+.row-1 { grid-template-columns: 0.9fr 2.1fr; }
+.row-3 { grid-template-columns: 1.2fr 1fr 0.85fr; }
+.block + .block { margin-top: 44px; }
+p + p { margin-top: 14px; }
+
+/* ---------- Diagram ---------- */
+.diagram svg { width: 86%; height: auto; display: block; margin: 0 auto; }
+.flow-legend { margin-top: 10px; font-size: 31px; }
+.flow-legend div { margin-top: 6px; }
+.flow-legend .k {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  display: inline-block;
+  width: 175px;
+}
+
+/* ---------- Build strip ---------- */
+.build-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+.build-grid figure img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+  border: 3px solid var(--line);
+}
+.build-grid figure.final img { border-color: var(--accent); }
+.build-grid figcaption { font-size: 34px; margin-top: 10px; }
+.build-grid figcaption b { color: var(--accent); margin-right: 8px; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 34px; }
+td, th { padding: 7px 10px 7px 0; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+.specs td:first-child { font-weight: 700; width: 30%; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 31px; }
+.logic th {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 30px;
+  color: var(--muted);
+  border-bottom: 3px solid var(--ink);
+}
+.logic td:first-child { font-weight: 700; }
+.on { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 31px; }
+.off { color: var(--water); font-family: 'JetBrains Mono', monospace; font-size: 31px; }
+.note { font-size: 31px; color: var(--muted); margin-top: 12px; }
+.cost td { font-size: 38px; color: var(--accent); font-weight: 700; border-bottom: 0; padding-top: 14px; }
+
+h3 { font-family: 'Space Grotesk', sans-serif; font-size: 42px; margin: 22px 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 3px 12px;
+  background: var(--soft);
+}
+
+/* ---------- CAD ---------- */
+.cad img { width: 100%; display: block; border: 3px solid var(--line); background: #e9ecef; }
+.cad img + img { margin-top: 18px; }
+.cad .caption { font-size: 31px; color: var(--muted); margin-top: 10px; }
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: auto;
+  border-top: 4px solid var(--ink);
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.95fr 1.15fr;
+  gap: 60px;
+  align-items: start;
+}
+.status {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 31px;
+  color: var(--accent);
+  border: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 1px 12px;
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+.footer p, .footer li { font-size: 31px; }
+.footer ul { padding-left: 36px; }
+.qr { display: flex; gap: 30px; align-items: center; }
+.qr img { width: 250px; height: 250px; image-rendering: pixelated; }
+.qr .url { font-family: 'JetBrains Mono', monospace; font-size: 30px; color: var(--water); word-break: break-all; margin-top: 8px; }
+.qr b { font-size: 34px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="kicker">MAKERSPACE · GROUP 18 · SANJIVANI UNIVERSITY</div>
+  <h1><span class="brand">SmartHydro</span> —
+    <span class="sub">IoT-Based Smart Hydroponic Farming System with Automatic Water Circulation</span></h1>
+  <hr class="title-rule">
+  <div class="team">
+    <div><b>Omkar Chaudhary</b> · <b>Sarthak Boste</b> · <b>Darshan Mahajan</b> · <b>Rushikesh Sonawane</b></div>
+    <div class="meta">Project Guide: <b>Dr. Kiran Wakchaure</b> · Department of Mechanical Engineering &amp; Makerspace, Sanjivani University</div>
+  </div>
+
+  <!-- Row 1: Problem/Objective + Working principle -->
+  <div class="row row-1">
+    <div>
+      <div class="block">
+        <h2><span class="num">01</span>Problem</h2>
+        <p>In soil-free (hydroponic) farming the roots rely entirely on nutrient solution reaching them; pumping and checking by hand is labour-intensive.</p>
+        <p>Can an ESP32 switching the pump from root-zone moisture keep ~20 plants supplied automatically?</p>
+      </div>
+      <div class="block">
+        <h2><span class="num">02</span>Objective</h2>
+        <p>Build a working 4-tier rig with automatic pump control from moisture, plus reservoir temperature and water-level monitoring with a dry-run guard.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <h2><span class="num">03</span>Working principle <span class="tag">CLOSED LOOP</span></h2>
+      <svg viewBox="0 0 1300 760" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+        <defs>
+          <marker id="arrowWater" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#0e7490"/>
+          </marker>
+          <marker id="arrowRiser" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#ea7a1f"/>
+          </marker>
+        </defs>
+
+        <!-- MS frame -->
+        <rect x="250" y="55" width="620" height="650" fill="none" stroke="#0b2545" stroke-width="10"/>
+        <line x1="250" y1="705" x2="870" y2="705" stroke="#0b2545" stroke-width="14"/>
+        <text x="560" y="740" text-anchor="middle" font-size="24" fill="#47617f">MS frame 4 × 4 × 2 ft</text>
+
+        <!-- Four PVC growth pipes -->
+        <g fill="#dfe6ee" stroke="#0b2545" stroke-width="4">
+          <rect x="160" y="110" width="800" height="46" rx="23"/>
+          <rect x="160" y="250" width="800" height="46" rx="23"/>
+          <rect x="160" y="390" width="800" height="46" rx="23"/>
+          <rect x="160" y="530" width="800" height="46" rx="23"/>
+        </g>
+        <!-- Net cups with plants: 5 per pipe -->
+        <g fill="#047857">
+          <circle cx="290" cy="104" r="14"/><circle cx="430" cy="104" r="14"/><circle cx="570" cy="104" r="14"/><circle cx="710" cy="104" r="14"/><circle cx="850" cy="104" r="14"/>
+          <circle cx="290" cy="244" r="14"/><circle cx="430" cy="244" r="14"/><circle cx="570" cy="244" r="14"/><circle cx="710" cy="244" r="14"/><circle cx="850" cy="244" r="14"/>
+          <circle cx="290" cy="384" r="14"/><circle cx="430" cy="384" r="14"/><circle cx="570" cy="384" r="14"/><circle cx="710" cy="384" r="14"/><circle cx="850" cy="384" r="14"/>
+          <circle cx="290" cy="524" r="14"/><circle cx="430" cy="524" r="14"/><circle cx="570" cy="524" r="14"/><circle cx="710" cy="524" r="14"/><circle cx="850" cy="524" r="14"/>
+        </g>
+        <g font-size="24" fill="#0b2545" font-weight="700">
+          <text x="180" y="141">P1</text><text x="180" y="281">P2</text><text x="180" y="421">P3</text><text x="180" y="561">P4</text>
+        </g>
+        <!-- Flow direction inside pipes -->
+        <g stroke="#0e7490" stroke-width="5" marker-end="url(#arrowWater)">
+          <line x1="640" y1="133" x2="520" y2="133"/>
+          <line x1="500" y1="273" x2="620" y2="273"/>
+          <line x1="640" y1="413" x2="520" y2="413"/>
+          <line x1="500" y1="553" x2="620" y2="553"/>
+        </g>
+
+        <!-- Inter-tier elbows/hoses (zigzag) -->
+        <g fill="none" stroke="#1f2937" stroke-width="12" stroke-linecap="round">
+          <path d="M160,133 C110,133 110,273 160,273"/>
+          <path d="M960,273 C1010,273 1010,413 960,413"/>
+          <path d="M160,413 C110,413 110,553 160,553"/>
+        </g>
+
+        <!-- Reservoir + pump -->
+        <path d="M1060,600 L1270,600 L1250,720 L1080,720 Z" fill="#e1edf9" stroke="#0b2545" stroke-width="5"/>
+        <rect x="1078" y="640" width="174" height="74" fill="#bfe3ee" opacity="0.8"/>
+        <circle cx="1160" cy="680" r="24" fill="#ffffff" stroke="#0b2545" stroke-width="4"/>
+        <text x="1160" y="688" text-anchor="middle" font-size="24" font-weight="700" fill="#0b2545">P</text>
+        <text x="1165" y="752" text-anchor="middle" font-size="24" fill="#0b2545">Reservoir + pump</text>
+
+        <!-- Orange riser: pump up to Pipe 1 -->
+        <path d="M1160,656 L1160,90 L990,90 L990,133 L968,133" fill="none" stroke="#ea7a1f" stroke-width="10" marker-end="url(#arrowRiser)"/>
+        <text x="1075" y="78" font-size="22" fill="#c2410c" text-anchor="middle">supply riser</text>
+
+        <!-- Drain return: Pipe 4 to reservoir -->
+        <path d="M960,553 L1100,553 L1100,630" fill="none" stroke="#0e7490" stroke-width="7" stroke-dasharray="16 8" marker-end="url(#arrowWater)"/>
+        <text x="885" y="612" font-size="22" fill="#0e7490">drain return</text>
+
+        <!-- Control: ESP32 + relay -->
+        <rect x="1010" y="180" width="130" height="64" rx="8" fill="#047857"/>
+        <text x="1075" y="221" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">ESP32</text>
+        <rect x="1010" y="330" width="130" height="64" rx="8" fill="#ffffff" stroke="#047857" stroke-width="4"/>
+        <text x="1075" y="370" text-anchor="middle" font-size="24" font-weight="700" fill="#047857">RELAY</text>
+        <line x1="1075" y1="244" x2="1075" y2="330" stroke="#047857" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="1083" y="294" font-size="18" fill="#047857">GPIO26</text>
+        <path d="M1075,394 L1075,470 L1215,470 L1215,640" fill="none" stroke="#047857" stroke-width="4" stroke-dasharray="8 6"/>
+        <!-- Moisture sensor in Pipe 1 -->
+        <rect x="350" y="150" width="34" height="56" fill="#ffffff" stroke="#047857" stroke-width="4"/>
+        <text x="367" y="186" text-anchor="middle" font-size="22" font-weight="700" fill="#047857">M</text>
+        <path d="M384,190 L470,190 L470,215 L1010,215" fill="none" stroke="#047857" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="500" y="207" font-size="20" fill="#047857">moisture · GPIO 34</text>
+        <!-- Sensors in reservoir -->
+        <path d="M1240,620 L1240,212 L1140,212" fill="none" stroke="#047857" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="1258" y="380" font-size="20" fill="#047857" transform="rotate(90 1258 380)" text-anchor="middle">level GPIO 35 · temp GPIO 4</text>
+      </svg>
+      <div class="flow-legend">
+        <div><span class="k" style="color:#0e7490">WATER</span>reservoir → pump → riser → P1 → P2 → P3 → P4 → drain → reservoir</div>
+        <div><span class="k" style="color:#047857">CONTROL</span>moisture ≤ 40 % → ESP32 → relay → pump ON; ≥ 65 % → OFF</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Build -->
+  <div class="row">
+    <div>
+      <h2><span class="num">04</span>Build — fabrication to working system</h2>
+      <div class="build-grid">
+        <figure><img src="img/build-1-cutting.jpg" alt="Cutting MS square pipe"><figcaption><b>1</b>MS pipe cutting</figcaption></figure>
+        <figure><img src="img/build-2-welding.jpg" alt="Welding the frame"><figcaption><b>2</b>Welded frame</figcaption></figure>
+        <figure><img src="img/build-3-pvc-slots.jpg" alt="Cutting PVC slots"><figcaption><b>3</b>PVC slots for cups</figcaption></figure>
+        <figure><img src="img/build-4-painting.jpg" alt="Painting the frame"><figcaption><b>4</b>Polish &amp; paint</figcaption></figure>
+        <figure class="final"><img src="img/build-5-final-plants.jpg" alt="Final rig with plants"><figcaption><b>5</b>Final, plants growing</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Specs / Control / CAD -->
+  <div class="row row-3">
+    <div>
+      <h2><span class="num">05</span>Key specs</h2>
+      <table class="specs">
+        <tr><td>Frame</td><td><span class="mono">4×4×2 ft</span>, 20 mm MS square pipe, welded, painted</td></tr>
+        <tr><td>Channels</td><td>4 × 3-inch PVC, zigzag front/back</td></tr>
+        <tr><td>Spacing</td><td><span class="mono">9 in</span> (228.6 mm) vertical</td></tr>
+        <tr><td>Plants</td><td>20 net cups (5 per pipe)</td></tr>
+        <tr><td>Pump</td><td>Submersible, <span class="mono">18 W · 1100 L/h</span></td></tr>
+        <tr><td>Water</td><td>Reservoir bucket, riser, drain return</td></tr>
+        <tr class="cost"><td>Total cost</td><td>₹ 5,900</td></tr>
+      </table>
+    </div>
+
+    <div>
+      <h2><span class="num">06</span>Control logic</h2>
+      <table class="logic">
+        <tr><th>Output</th><th>ON</th><th>OFF</th></tr>
+        <tr><td>Pump (moisture)</td><td class="on">≤ 40 %</td><td class="off">≥ 65 %</td></tr>
+        <tr><td>Pump lockout</td><td class="on">level low</td><td class="off">level OK</td></tr>
+      </table>
+      <p class="note">Between the limits the pump keeps its previous state (hysteresis). Reservoir temperature is monitored.</p>
+      <h3>Electronics</h3>
+      <div class="chips">
+        <span class="chip">ESP32 WROOM-32</span>
+        <span class="chip">Relay · GPIO 26</span>
+        <span class="chip">Moisture · GPIO 34</span>
+        <span class="chip">HW-038 level · GPIO 35</span>
+        <span class="chip">DS18B20 · GPIO 4</span>
+        <span class="chip">18 W pump</span>
+      </div>
+    </div>
+
+    <div class="cad">
+      <h2><span class="num">07</span>CAD</h2>
+      <img src="img/cad-assembly-isometric.jpg" alt="SolidWorks assembly with reservoir">
+      <div class="caption">SolidWorks assembly (Assem_final): frame, 4 zigzag pipes, supply riser and reservoir.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div>
+      <div class="status">✓ BUILD COMPLETE</div>
+      <div class="status">✓ PLANTS GROWING ON THE RIG</div>
+      <div class="status">✓ ESP32 FIRMWARE RUNNING</div>
+      <p><b>Results:</b> no measured yield, water-use or sensor-accuracy results are claimed.</p>
+    </div>
+    <div>
+      <p><b>Future scope</b></p>
+      <ul>
+        <li>Calibrate sensors and log readings</li>
+        <li>Wi-Fi dashboard and alerts</li>
+        <li>pH and EC (nutrient strength) sensing</li>
+        <li>Enclosure for the electronics</li>
+      </ul>
+    </div>
+    <div class="qr">
+      <img src="img/qr-live-site.png" alt="QR code to the live website">
+      <div>
+        <b>Scan: live site, 3D model, build photos &amp; video</b>
+        <div class="url">darshanrmahajan001-cmd<br>.github.io/<br>SmartHydro-Project</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

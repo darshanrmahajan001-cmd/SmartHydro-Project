@@ -309,6 +309,16 @@ This project and its accompanying SolidWorks CAD models, schematics, and code ar
 
 ---
 
+## 📄 Project Poster (A1)
+A1 portrait poster (594 × 841 mm) summarising the problem, working principle, build, specs, control logic, CAD and cost. Click the preview to open the print-ready PDF.
+
+<a href="poster/SmartHydro_Poster_A1.pdf"><img src="poster/SmartHydro_Poster_preview.png" alt="SmartHydro A1 poster" width="520"></a>
+
+- Print-ready PDF: [`poster/SmartHydro_Poster_A1.pdf`](poster/SmartHydro_Poster_A1.pdf)
+- Editable source: [`poster/smarthydro-poster.html`](poster/smarthydro-poster.html) (open in Edge/Chrome → Print → Save as PDF; fonts and images are in `poster/`)
+
+---
+
 ## 🎬 Working System Demo Video
 Click the picture to play the demo: plants growing in the rig, the reservoir and sensor wiring, and the ESP32 serial monitor output (18 s).
 
