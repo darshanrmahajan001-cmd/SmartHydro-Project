@@ -6,6 +6,14 @@
 [![Hardware](https://img.shields.io/badge/Hardware-ESP32%20IoT%20MCU-orange?style=for-the-badge&logo=espressif)](https://www.espressif.com)
 [![Status](https://img.shields.io/badge/Project%20Status-Prototype%20Fabricated%20%26%20Verified-brightgreen?style=for-the-badge)]()
 
+
+<p align="center">
+  <a href="poster/SmartHydro_Poster_A1.pdf"><img src="poster/SmartHydro_Poster_preview.png" alt="SmartHydro A1 project poster" width="640"></a>
+</p>
+<p align="center">
+  <b>📄 Project Poster (A1)</b> · <a href="poster/SmartHydro_Poster_A1.pdf">Download PDF</a> · <a href="https://darshanrmahajan001-cmd.github.io/SmartHydro-Project/#poster">View on website</a> · <a href="poster/smarthydro-poster.html">Editable source</a>
+</p>
+
 ---
 
 ## 🌐 Live Interactive Portal & CAD Viewer
@@ -306,16 +314,6 @@ Open your browser and navigate to: `http://localhost:8080`
 This project and its accompanying SolidWorks CAD models, schematics, and code are distributed under the **MIT License** for academic research and educational evaluation.
 
 *© 2026 SmartHydro Project Team (Group 18) · Sanjivani University.*
-
----
-
-## 📄 Project Poster (A1)
-A1 portrait poster (594 × 841 mm) summarising the problem, working principle, build, specs, control logic, CAD and cost. Click the preview to open the print-ready PDF.
-
-<a href="poster/SmartHydro_Poster_A1.pdf"><img src="poster/SmartHydro_Poster_preview.png" alt="SmartHydro A1 poster" width="520"></a>
-
-- Print-ready PDF: [`poster/SmartHydro_Poster_A1.pdf`](poster/SmartHydro_Poster_A1.pdf)
-- Editable source: [`poster/smarthydro-poster.html`](poster/smarthydro-poster.html) (open in Edge/Chrome → Print → Save as PDF; fonts and images are in `poster/`)
 
 ---
 

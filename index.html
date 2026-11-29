@@ -1757,6 +1757,38 @@ body {
 @media (max-width: 380px) {
   .btn-header-cad svg { display: none; }
 }
+
+/* Project poster showcase (top of Overview) */
+.poster-showcase {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.poster-thumb {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.18);
+  transition: var(--transition);
+}
+.poster-thumb:hover { transform: translateY(-3px); }
+.poster-thumb img { display: block; width: 100%; height: auto; }
+.poster-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--water);
+}
+.poster-info .card-title { margin: 0.4rem 0 0.75rem; font-size: 1.6rem; }
+.poster-info p { color: var(--muted); }
+.poster-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.75rem; }
+.poster-note { font-size: 0.85rem; }
+@media (max-width: 700px) {
+  .poster-showcase { grid-template-columns: 1fr; }
+  .poster-thumb { max-width: 320px; margin: 0 auto; }
+}
 </style>
 
   <!-- Three.js & OrbitControls for 3D Model Video -->
@@ -1834,7 +1866,7 @@ body {
             <div class="hero-actions">
               <a href="#journey" class="btn btn-primary">See Workshop Build &darr;</a>
               <a href="#cad-model" class="btn btn-secondary">View SolidWorks CAD &darr;</a>
-              <a href="poster/SmartHydro_Poster_A1.pdf" class="btn btn-secondary" target="_blank" rel="noopener">📄 Project Poster (PDF)</a>
+              <a href="#poster" class="btn btn-secondary">📄 Project Poster &darr;</a>
             </div>
 
             <!-- Team Details Card (Numbered 1, 2, 3, 4 without job titles) -->
@@ -1865,6 +1897,23 @@ body {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Project Poster (A1) Showcase -->
+        <div class="card poster-showcase mt-lg" id="poster">
+          <a class="poster-thumb" href="poster/SmartHydro_Poster_A1.pdf" target="_blank" rel="noopener" title="Open the full A1 poster (PDF)">
+            <img src="poster/SmartHydro_Poster_preview_web.jpg" alt="SmartHydro A1 project poster preview" loading="lazy" width="900" height="1274">
+          </a>
+          <div class="poster-info">
+            <span class="poster-kicker">PROJECT POSTER · A1 (594 × 841 mm)</span>
+            <h3 class="card-title">SmartHydro at a Glance</h3>
+            <p>One-page summary of the project: the problem and objective, the water-circulation and control diagram, fabrication photos, key specifications, ESP32 control logic, the SolidWorks assembly and the total cost of ₹5,900.</p>
+            <div class="poster-actions">
+              <a href="poster/SmartHydro_Poster_A1.pdf" class="btn btn-primary" download="SmartHydro_Poster_A1.pdf">⬇ Download Poster (PDF)</a>
+              <a href="poster/SmartHydro_Poster_A1.pdf" class="btn btn-secondary" target="_blank" rel="noopener">View Full Size ↗</a>
+            </div>
+            <p class="poster-note">Print-ready PDF. Scan the QR code on the poster to return to this website.</p>
           </div>
         </div>
 
