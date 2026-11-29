@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHydro · Interactive 3D Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ==========================================================================
+   SMARTHYDRO - OFFICIAL ENGINEERING JOURNAL & CAD REPOSITORY (CLEAN 7 SECTIONS)
+   Group 18 · Sanjivani University Makerspace
+   Typography: Space Grotesk (Headings) | Inter (Body) | JetBrains Mono (Code/Labels)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Ocean Blue Theme */
+  --bg: #06142a;
+  --bg-alt: #0a1c38;
+  --surface: #0e2444;
+  --surface-2: #132d52;
+  --surface-hover: #1a3864;
+  --line: #1e3a63;
+  --line-strong: #2b4d7f;
+  
+  --text: #e2ecf8;
+  --text-bright: #ffffff;
+  --muted: #93a9c6;
+  
+  /* Color Standards */
+  --gov-blue: #3b82f6;
+  --plant: #34d399;
+  --plant-glow: rgba(52, 211, 153, 0.2);
+  --water: #22d3ee;
+  --water-glow: rgba(34, 211, 238, 0.22);
+  --clay: #fb923c;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  
+  /* Fonts */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Layout Metrics */
+  --header-height: 68px;
+  --max-width: 1240px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  /* Ocean Blue Light Theme */
+  --bg: #f3f8fd;
+  --bg-alt: #e9f2fb;
+  --surface: #e1edf9;
+  --surface-2: #d2e3f5;
+  --surface-hover: #bfd6ef;
+  --line: #c7dbf0;
+  --line-strong: #8fb0d6;
+  
+  --text: #0b2545;
+  --text-bright: #061a33;
+  --muted: #47617f;
+  
+  --gov-blue: #1d4ed8;
+  --plant: #047857;
+  --plant-glow: rgba(4, 120, 87, 0.15);
+  --water: #0e7490;
+  --water-glow: rgba(14, 116, 144, 0.15);
+  --clay: #c2410c;
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #b91c1c;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: var(--transition);
+}
+
+[data-theme="light"] .site-header {
+  background: rgba(243, 248, 253, 0.92);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-bright);
+}
+
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--gov-blue), var(--plant));
+  color: #000000;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 6px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* 7 Clean Navigation Links in Header */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text-bright);
+  background: var(--surface-hover);
+}
+
+.nav-link.active {
+  color: var(--water);
+  background: rgba(56, 189, 248, 0.12);
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-header-cad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--plant);
+  color: #000000;
+  font-weight: 700;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.btn-header-cad:hover {
+  background: #1eb054;
+  box-shadow: 0 0 15px var(--plant-glow);
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background: var(--surface-hover);
+  color: var(--text-bright);
+}
+
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+
+.mobile-only {
+  display: none;
+}
+
+/* Sections */
+.section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-alt {
+  background-color: var(--bg-alt);
+}
+
+.section-header {
+  margin-bottom: 2.25rem;
+}
+
+.section-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--water);
+  background: var(--water-glow);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-bright);
+  line-height: 1.2;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  max-width: 780px;
+}
+
+/* Hero Section */
+.hero-section {
+  padding: 3.5rem 0 4.5rem;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
+  margin-bottom: 1.15rem;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Action Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--plant);
+  color: #000000;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: #1eb054;
+  box-shadow: 0 0 15px var(--plant-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  color: var(--text-bright);
+  border-color: var(--water);
+}
+
+.btn-cad-download {
+  background: var(--gov-blue);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: var(--transition);
+}
+
+.btn-cad-download:hover {
+  background: #0284c7;
+  box-shadow: 0 0 12px var(--water-glow);
+}
+
+.btn-cad-master {
+  background: linear-gradient(135deg, #15803d, #0284c7);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-accent {
+  background: var(--water-glow);
+  color: var(--water);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge-green, .badge-ok {
+  background: var(--plant-glow);
+  color: var(--plant);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-water, .badge-gov {
+  background: var(--water-glow);
+  color: var(--water);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge-clay {
+  background: rgba(224, 112, 58, 0.2);
+  color: var(--clay);
+  border: 1px solid rgba(224, 112, 58, 0.3);
+}
+
+/* Team Card (Numbered 1 2 3 4 without fake titles) */
+.team-card {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.team-header-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.4rem;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.team-ordered-list {
+  padding-left: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem 1.5rem;
+}
+
+.team-ordered-list li {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+/* Hero CAD Showcase Viewport */
+/* Hero CAD Compact Preview Card */
+.hero-cad-preview-card {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: #eaedf1;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.hero-cad-preview-card:hover {
+  border-color: var(--water);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.18);
+}
+
+.hero-cad-overlay-action {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  justify-content: center;
+  z-index: 10;
+}
+
+.btn-watch-3d-video {
+  background: rgba(0, 0, 0, 0.92);
+  border: 1px solid var(--water);
+  color: var(--water);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.btn-watch-3d-video:hover {
+  background: var(--water);
+  color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+}
+
+/* Dedicated 3D Model Video & CAD Showcase Card */
+.cad-video-showcase-card {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  background: #08080a;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin-bottom: 2rem;
+  transition: var(--transition);
+}
+
+.cad-video-showcase-card:hover {
+  border-color: var(--water);
+}
+
+.hero-cad-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 3D Model Video Canvas & Overlay Controls */
+.hero-cad-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  background: rgba(6, 20, 42, 0.96);
+  border-bottom: 1px solid var(--line);
+  z-index: 20;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-cad-mode-tabs {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.mode-tab-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.mode-tab-btn:hover {
+  color: var(--text-bright);
+  background: var(--surface-3);
+  border-color: var(--water);
+}
+
+.mode-tab-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--water);
+  border-color: var(--water);
+}
+
+.hero-cad-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.three-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 420px;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.three-canvas-wrapper:active {
+  cursor: grabbing;
+}
+
+#threeVideoContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#threeVideoContainer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.static-cad-wrapper {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 420px;
+  background: #eaedf1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cad-screenshot-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.btn-return-video {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  z-index: 15;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.video-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: pulse 1.5s infinite;
+}
+
+.btn-video-top {
+  background: rgba(6, 20, 42, 0.88);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.btn-video-top:hover, .btn-video-top.active {
+  background: var(--surface-hover);
+  color: var(--water);
+  border-color: var(--water);
+}
+
+.video-preset-bar {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.75rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 10;
+  flex-wrap: wrap;
+}
+
+.cam-preset-btn {
+  background: rgba(6, 20, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cam-preset-btn:hover {
+  color: #fff;
+  border-color: var(--water);
+}
+
+.cam-preset-btn.active {
+  background: rgba(56, 189, 248, 0.25);
+  color: var(--water);
+  border-color: var(--water);
+  font-weight: 700;
+}
+
+/* Bottom Video Player Scrubber & Controls */
+.video-bottom-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(4, 4, 6, 0.96), rgba(4, 4, 6, 0.6) 70%, transparent);
+  padding: 0.6rem 0.85rem 0.75rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.video-scrubber-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.video-scrubber-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--water), var(--plant));
+  transition: width 0.1s linear;
+}
+
+.video-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.video-control-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-ctrl {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.btn-ctrl:hover {
+  color: var(--water);
+}
+
+.video-timecode {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.cad-badge-top {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--water);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--plant);
+  border-radius: 50%;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.cad-hint-bottom {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   FULLSCREEN DISPLAY FOR 3D MODEL VIDEO & CAD SHOWCASE
+   ========================================================================== */
+:fullscreen.cad-video-showcase-card,
+:-webkit-full-screen.cad-video-showcase-card,
+:-moz-full-screen.cad-video-showcase-card,
+:fullscreen.hero-cad-card,
+:-webkit-full-screen.hero-cad-card,
+:-moz-full-screen.hero-cad-card,
+.cad-video-showcase-card:fullscreen,
+.cad-video-showcase-card:-webkit-full-screen,
+.cad-video-showcase-card:-moz-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #000000 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: none !important;
+}
+
+:fullscreen .hero-cad-topbar,
+:-webkit-full-screen .hero-cad-topbar,
+:-moz-full-screen .hero-cad-topbar,
+.cad-video-showcase-card:fullscreen .hero-cad-topbar,
+.cad-video-showcase-card:-webkit-full-screen .hero-cad-topbar,
+.cad-video-showcase-card:-moz-full-screen .hero-cad-topbar {
+  flex-shrink: 0 !important;
+  border-radius: 0 !important;
+  padding: 0.65rem 1.25rem !important;
+  background: rgba(0, 0, 0, 0.98) !important;
+  border-bottom: 1px solid var(--line-strong) !important;
+  z-index: 30 !important;
+}
+
+:fullscreen .three-canvas-wrapper,
+:-webkit-full-screen .three-canvas-wrapper,
+:-moz-full-screen .three-canvas-wrapper,
+.cad-video-showcase-card:fullscreen .three-canvas-wrapper,
+.cad-video-showcase-card:-webkit-full-screen .three-canvas-wrapper,
+.cad-video-showcase-card:-moz-full-screen .three-canvas-wrapper {
+  flex: 1 1 auto !important;
+  height: calc(100vh - 50px) !important;
+  min-height: calc(100vh - 50px) !important;
+  width: 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+:fullscreen #threeVideoContainer,
+:-webkit-full-screen #threeVideoContainer,
+:-moz-full-screen #threeVideoContainer,
+.cad-video-showcase-card:fullscreen #threeVideoContainer,
+.cad-video-showcase-card:-webkit-full-screen #threeVideoContainer,
+.cad-video-showcase-card:-moz-full-screen #threeVideoContainer {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+:fullscreen #threeVideoContainer canvas,
+:-webkit-full-screen #threeVideoContainer canvas,
+:-moz-full-screen #threeVideoContainer canvas,
+.cad-video-showcase-card:fullscreen #threeVideoContainer canvas,
+.cad-video-showcase-card:-webkit-full-screen #threeVideoContainer canvas,
+.cad-video-showcase-card:-moz-full-screen #threeVideoContainer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+:fullscreen .static-cad-wrapper,
+:-webkit-full-screen .static-cad-wrapper,
+:-moz-full-screen .static-cad-wrapper,
+.cad-video-showcase-card:fullscreen .static-cad-wrapper,
+.cad-video-showcase-card:-webkit-full-screen .static-cad-wrapper,
+.cad-video-showcase-card:-moz-full-screen .static-cad-wrapper {
+  flex: 1 1 auto !important;
+  height: calc(100vh - 50px) !important;
+  min-height: calc(100vh - 50px) !important;
+  width: 100% !important;
+  background: #060608 !important;
+  position: relative !important;
+}
+
+:fullscreen .cad-screenshot-container,
+:-webkit-full-screen .cad-screenshot-container,
+:-moz-full-screen .cad-screenshot-container,
+.cad-video-showcase-card:fullscreen .cad-screenshot-container,
+.cad-video-showcase-card:-webkit-full-screen .cad-screenshot-container,
+.cad-video-showcase-card:-moz-full-screen .cad-screenshot-container {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 1.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+:fullscreen .cad-screenshot-container img,
+:-webkit-full-screen .cad-screenshot-container img,
+:-moz-full-screen .cad-screenshot-container img,
+.cad-video-showcase-card:fullscreen .cad-screenshot-container img,
+.cad-video-showcase-card:-webkit-full-screen .cad-screenshot-container img,
+.cad-video-showcase-card:-moz-full-screen .cad-screenshot-container img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+:fullscreen .video-bottom-controls,
+:-webkit-full-screen .video-bottom-controls,
+:-moz-full-screen .video-bottom-controls,
+.cad-video-showcase-card:fullscreen .video-bottom-controls,
+.cad-video-showcase-card:-webkit-full-screen .video-bottom-controls,
+.cad-video-showcase-card:-moz-full-screen .video-bottom-controls {
+  padding: 0.85rem 1.5rem 1rem !important;
+  z-index: 25 !important;
+}
+
+/* Cards & Layout */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.text-clay { color: var(--clay); }
+.text-water { color: var(--water); }
+.text-plant { color: var(--plant); }
+
+.grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-4col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.grid-5col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.styled-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.styled-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--text);
+  font-size: 0.925rem;
+}
+
+.styled-list li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+  color: var(--plant);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Tables */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.tech-table th {
+  background: var(--surface-2);
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+
+.tech-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.tech-table tr:last-child td {
+  border-bottom: none;
+}
+
+.highlight-row {
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.highlight-row td {
+  color: var(--text-bright);
+}
+
+/* Schematic SVG */
+.hydraulic-card {
+  padding: 1.75rem;
+}
+
+.schematic-container {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.anim-dash {
+  stroke-dasharray: 8;
+  animation: flowLine 2s linear infinite;
+}
+
+@keyframes flowLine {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Workshop Timeline & Clickable Photos */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: relative;
+  padding-left: 3rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.25rem;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -3rem;
+  top: 1.25rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 2px solid var(--plant);
+  color: var(--text-bright);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.step-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--plant);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Workshop Real Build Photo Card */
+.workshop-photo-box {
+  position: relative;
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 320px;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.workshop-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.workshop-photo-box:hover img {
+  transform: scale(1.03);
+}
+
+.zoom-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Dual Photo Layout in Workshop Steps */
+.workshop-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .workshop-dual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.workshop-sub-photo {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--water);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.stage-label-plant {
+  color: var(--plant);
+}
+
+/* CAD Callout Card */
+.cad-cta-card {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--water);
+}
+
+.cad-cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+/* CAD Repository Table */
+.cad-repo-card {
+  padding: 1.75rem;
+}
+
+.master-archive-banner {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.15), rgba(34, 197, 94, 0.15));
+  border: 1px solid var(--water);
+  padding: 1.35rem;
+  border-radius: var(--radius);
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.master-archive-info h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-bright);
+  margin-bottom: 0.2rem;
+}
+
+.master-archive-info p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Unified Gallery */
+.gallery-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--water);
+  color: #000000;
+  font-weight: 700;
+  border-color: var(--water);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.gallery-item {
+  position: relative;
+  background: #f4f6f9;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 240px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+/* For SolidWorks CAD screenshots that have light background, contain them neatly */
+.gallery-item[data-category="cad"] img {
+  object-fit: contain;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+  padding: 1.15rem 1rem 0.75rem;
+}
+
+.gallery-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--water);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.gallery-overlay h4 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox-modal.active {
+  display: flex;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: #f4f6f9;
+  border: 1px solid var(--line-strong);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 2.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lightbox-caption {
+  margin-top: 0.85rem;
+  color: #e2e8f0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* Footer */
+.site-footer {
+  background: #040406;
+  border-top: 1px solid var(--line);
+  padding: 3.5rem 0 2rem;
+}
+
+[data-theme="light"] .site-footer {
+  background: #e1edf9;
+}
+
+[data-theme="light"] .btn-primary {
+  color: #ffffff;
+}
+[data-theme="light"] .btn-primary:hover {
+  background: #059669;
+}
+
+/* Keep the 3D viewer dark in light mode so its controls stay readable */
+[data-theme="light"] .hero-cad-topbar,
+[data-theme="light"] .three-canvas-wrapper,
+[data-theme="light"] .video-bottom-controls {
+  --bg: #06142a;
+  --bg-alt: #0a1c38;
+  --surface: #0e2444;
+  --surface-2: #132d52;
+  --surface-hover: #1a3864;
+  --line: #1e3a63;
+  --line-strong: #2b4d7f;
+  --text: #e2ecf8;
+  --text-bright: #ffffff;
+  --muted: #93a9c6;
+  --gov-blue: #3b82f6;
+  --plant: #34d399;
+  --plant-glow: rgba(52, 211, 153, 0.2);
+  --water: #22d3ee;
+  --water-glow: rgba(34, 211, 238, 0.22);
+  --clay: #fb923c;
+}
+
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-brand h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0.4rem 0;
+  color: var(--text-bright);
+}
+
+.footer-brand p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer-inst {
+  font-family: var(--font-mono);
+  font-size: 0.78rem !important;
+  color: var(--water) !important;
+  margin-top: 0.4rem;
+}
+
+.footer-team h4 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-bright);
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.guide-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-cad-card,
+  .cad-video-showcase-card {
+    height: 440px;
+  }
+
+  .hero-cad-preview-card {
+    height: 340px;
+  }
+  
+  .grid-4col, .grid-5col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.5rem;
+    gap: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+  
+  .mobile-only {
+    display: inline-flex;
+  }
+  
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .hero-cad-preview-card {
+    height: 300px;
+  }
+
+  .cad-video-showcase-card {
+    height: 400px;
+  }
+  
+  .grid-2col, .grid-3col, .footer-top {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .team-ordered-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mt-md { margin-top: 1rem; }
+.mt-lg { margin-top: 1.5rem; }
+.mb-lg { margin-bottom: 1.5rem; }
+
+/* Component Hardware Cards with Real Photographs */
+.component-hw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.component-hw-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+.component-hw-card:hover {
+  border-color: var(--water);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+.component-hw-img {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background: #08080a;
+  cursor: pointer;
+  overflow: hidden;
+}
+.component-hw-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.component-hw-img:hover img {
+  transform: scale(1.06);
+}
+.component-hw-img .card-status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  margin: 0;
+  z-index: 2;
+}
+.component-hw-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.component-hw-body h4 {
+  color: var(--text-bright);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+.component-hw-meta {
+  font-size: 0.75rem;
+  color: var(--water);
+  font-family: var(--font-mono);
+  margin-bottom: 0.5rem;
+}
+.component-hw-desc {
+  font-size: 0.825rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .component-hw-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .component-hw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Working-system demo video (Step 08) */
+.demo-video-box {
+  margin-top: 1rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line-strong);
+}
+.demo-video-box video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 848 / 478;
+  background: #000;
+}
+
+/* Top-bar poster download button (outlined twin of CAD Files) */
+.btn-header-poster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--plant);
+  border: 1.5px solid var(--plant);
+  font-weight: 700;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  padding: calc(0.45rem - 1.5px) 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-header-poster:hover {
+  background: var(--plant-glow);
+  transform: translateY(-1px);
+}
+[data-theme="light"] .btn-header-cad {
+  color: #ffffff;
+}
+/* Poster item lives in the collapsed menu on small screens */
+.nav-links .nav-poster-mobile { display: none; }
+@media (max-width: 820px) {
+  .nav-links.open .nav-poster-mobile { display: block; font-weight: 700; color: var(--plant); }
+}
+@media (max-width: 600px) {
+  .btn-header-poster { display: none; }
+  .brand-meta { display: none; }
+  .btn-header-cad { white-space: nowrap; padding: 0.45rem 0.6rem; }
+  .header-actions { gap: 0.35rem; }
+}
+
+@media (max-width: 380px) {
+  .btn-header-cad svg { display: none; }
+}
+
+/* Project poster showcase (top of Overview) */
+.poster-showcase {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.poster-thumb {
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.18);
+  transition: var(--transition);
+}
+.poster-thumb:hover { transform: translateY(-3px); }
+.poster-thumb img { display: block; width: 100%; height: auto; }
+.poster-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--water);
+}
+.poster-info .card-title { margin: 0.4rem 0 0.75rem; font-size: 1.6rem; }
+.poster-info p { color: var(--muted); }
+.poster-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.75rem; }
+.poster-note { font-size: 0.85rem; }
+@media (max-width: 700px) {
+  .poster-showcase { grid-template-columns: 1fr; }
+  .poster-thumb { max-width: 320px; margin: 0 auto; }
+}
+
+/* Standalone viewer: fill the frame */
+html, body { height: 100%; margin: 0; background: #06142a; }
+body { background-image: none; padding: 0; }
+.viewer-shell { height: 100vh; padding: 0; }
+.viewer-shell .cad-video-showcase-card { margin: 0 !important; border-radius: 0; border: 0; box-shadow: none; }
+html, body { overflow: hidden; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div class="viewer-shell">
+<!-- Dedicated SolidWorks 3D Model Video & CAD Showcase Card -->
+        <div class="card cad-video-showcase-card mb-lg">
+          
+          <!-- Permanent Top Header Bar (Always Visible in both 3D Video and SolidWorks CAD modes) -->
+          <div class="hero-cad-topbar">
+            <div class="hero-cad-mode-tabs">
+              <button id="btnTab3DVideo" class="mode-tab-btn active" type="button" title="View interactive 3D model video">
+                <span class="video-live-dot"></span> 🎥 3D Model Video
+              </button>
+              <button id="btnTabCadPhoto" class="mode-tab-btn" type="button" title="View verified SolidWorks CAD screenshot">
+                📸 SolidWorks CAD Screenshot
+              </button>
+            </div>
+
+            <div class="hero-cad-top-actions">
+              <button id="btnToggleWaterFlow" class="btn-video-top active" type="button" title="Toggle Water Circulation Flow">
+                💧 Water Flow
+              </button>
+              <button id="btnVideoFullscreen" class="btn-video-top" type="button" title="Fullscreen View">
+                ⛶ Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Live 3D Model Video Viewport -->
+          <div id="threeVideoWrapper" class="three-canvas-wrapper">
+            <div id="threeVideoContainer" style="width:100%; height:100%;"></div>
+
+            <!-- Floating Camera Preset Views -->
+            <div class="video-preset-bar">
+              <button class="cam-preset-btn active" data-view="orbit" type="button">🎥 360° Orbit</button>
+              <button class="cam-preset-btn" data-view="front" type="button">Front View</button>
+              <button class="cam-preset-btn" data-view="iso" type="button">Isometric</button>
+              <button class="cam-preset-btn" data-view="reservoir" type="button">Reservoir</button>
+              <button class="cam-preset-btn" data-view="top" type="button">Top View</button>
+            </div>
+
+            <!-- Bottom Video Scrubber & Playback Controls -->
+            <div class="video-bottom-controls">
+              <div class="video-scrubber-track">
+                <div id="videoScrubberProgress" class="video-scrubber-progress"></div>
+              </div>
+              <div class="video-control-row">
+                <div class="video-control-left">
+                  <button id="btnVideoPlay" class="btn-ctrl" type="button">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> Pause 3D Video
+                  </button>
+                  <span id="videoTimecode" class="video-timecode">00:00 / 00:20</span>
+                </div>
+                <div class="video-control-right">
+                  <span class="video-timecode">4K 60FPS · Assem_final.SLDASM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Static SolidWorks CAD Assembly Screenshot Viewport -->
+          <div id="staticCadPhotoWrapper" class="static-cad-wrapper" style="display:none;">
+            <div class="cad-screenshot-container" onclick="openLightbox('assets/images/cad_assem_final_elevation.jpg', 'SolidWorks Master Assembly Front Elevation (Assem_final.SLDASM)')">
+              <img src="assets/images/cad_assem_final_elevation.jpg" alt="SolidWorks Master Assembly Front Elevation" class="hero-cad-preview-img">
+              <div class="cad-hint-bottom">🔍 Click image to enlarge fullscreen · Click "🎥 3D Model Video" above to return</div>
+            </div>
+            <!-- Floating return button to ensure instant return to 3D video -->
+            <button class="btn btn-primary btn-return-video" type="button" onclick="event.stopPropagation(); window.show3DVideoMode();">
+              🎥 Return to 3D Video
+            </button>
+          </div>
+
+        </div>
+</div>
+<script>
+  // The CAD screenshot opens full size in a new tab inside this standalone viewer
+  window.openLightbox = function (src) { window.open(src, '_blank'); };
+</script>
+<script>
+
+/**
+ * SmartHydro - Interactive 3D Model Video & CAD Engine
+ * Group 18 · Sanjivani University Makerspace
+ * 
+ * Recreates the exact SolidWorks Assem_final.SLDASM assembly:
+ * - 4x4x2 ft welded MS square-pipe frame (painted black)
+ * - 4 horizontal 3-inch PVC pipes in vertical zigzag arrangement
+ * - 20 net grow cups (5 per tier) with green plant sprouts
+ * - Floor reservoir bucket with handle & submersible pump
+ * - Wavy orange supply riser pipe (riser_pipe_L1_supply)
+ * - Inter-pipe transfer loops and drain return hose
+ * - ESP32 controller with DuPont wiring and live circulation particles
+ * - Cinematic video orbit, camera presets, scrubber bar, and CAD photo toggle
+ * - Fullscreen engine with automated multi-frame viewport resizing
+ */
+
+(function () {
+  'use strict';
+
+  let scene, camera, renderer, controls;
+  let modelGroup, waterParticles = [];
+  let isPlaying = true;
+  let isWaterFlowing = true;
+  let currentView = 'orbit';
+  let orbitTime = 0;
+  const ORBIT_CYCLE_SECONDS = 20;
+
+  // Camera preset positions
+  const PRESETS = {
+    orbit: { x: 4.8, y: 2.2, z: 6.2, tx: 0.3, ty: 0.1, tz: 0 },
+    front: { x: 0.2, y: 0.1, z: 7.2, tx: 0.2, ty: 0.1, tz: 0 },
+    iso: { x: 5.2, y: 3.2, z: 5.5, tx: 0.2, ty: 0.1, tz: 0 },
+    reservoir: { x: 4.2, y: -0.6, z: 2.8, tx: 2.8, ty: -1.2, tz: 0.3 },
+    top: { x: 0.2, y: 7.5, z: 0.8, tx: 0.2, ty: 0, tz: 0 }
+  };
+
+  let targetCamPos = { ...PRESETS.orbit };
+  let targetLookAt = { x: PRESETS.orbit.tx, y: PRESETS.orbit.ty, z: PRESETS.orbit.tz };
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  function init() {
+    const container = document.getElementById('threeVideoContainer');
+    if (!container) return;
+
+    // Check if Three.js is loaded
+    if (typeof THREE === 'undefined') {
+      showFallback(container);
+      return;
+    }
+
+    try {
+      setupThree(container);
+      buildScene();
+      setupControls();
+      setupUI();
+      animate(0);
+    } catch (err) {
+      console.warn('Three.js initialization failed:', err);
+      showFallback(container);
+    }
+  }
+
+  function setupThree(container) {
+    const w = container.clientWidth || 560;
+    const h = container.clientHeight || 440;
+
+    // Scene
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x040406);
+    scene.fog = new THREE.FogExp2(0x040406, 0.045);
+
+    // Camera
+    camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+    camera.position.set(PRESETS.orbit.x, PRESETS.orbit.y, PRESETS.orbit.z);
+
+    // Renderer
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+
+    container.appendChild(renderer.domElement);
+
+    // OrbitControls
+    if (typeof THREE.OrbitControls !== 'undefined') {
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.maxDistance = 15;
+      controls.minDistance = 2.5;
+      controls.maxPolarAngle = Math.PI / 2 + 0.05;
+      controls.target.set(0.3, 0.1, 0);
+
+      controls.addEventListener('start', () => {
+        if (currentView === 'orbit') {
+          setActivePresetBtn('manual');
+        }
+      });
+    }
+
+    // Resize listener & ResizeObserver
+    window.addEventListener('resize', forceResize);
+
+    if (window.ResizeObserver) {
+      try {
+        const ro = new ResizeObserver(() => {
+          forceResize();
+        });
+        ro.observe(container);
+        const threeWrapper = document.getElementById('threeVideoWrapper');
+        if (threeWrapper) ro.observe(threeWrapper);
+      } catch (e) {}
+    }
+  }
+
+  function forceResize() {
+    const container = document.getElementById('threeVideoContainer');
+    const threeWrapper = document.getElementById('threeVideoWrapper');
+    if (!container || !camera || !renderer) return;
+
+    let nw = 0;
+    let nh = 0;
+
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+
+    if (isFs) {
+      // Fullscreen mode: fill the entire viewport below top header bar
+      const topbar = document.querySelector('.hero-cad-topbar');
+      const topbarH = topbar ? topbar.offsetHeight : 46;
+      nw = window.innerWidth;
+      nh = Math.max(window.innerHeight - topbarH, 300);
+    } else {
+      // Standard card mode
+      if (threeWrapper && threeWrapper.clientWidth > 0 && threeWrapper.clientHeight > 0) {
+        nw = threeWrapper.clientWidth;
+        nh = threeWrapper.clientHeight;
+      } else if (container.clientWidth > 0 && container.clientHeight > 0) {
+        nw = container.clientWidth;
+        nh = container.clientHeight;
+      } else {
+        const card = document.querySelector('.cad-video-showcase-card');
+        if (card) {
+          nw = card.clientWidth;
+          nh = card.clientHeight - 46;
+        }
+      }
+    }
+
+    if (nw > 0 && nh > 0) {
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+      if (renderer.domElement) {
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+      }
+    }
+  }
+
+  function buildScene() {
+    // 1. Lighting Setup
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.1);
+    keyLight.position.set(6, 9, 7);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 1024;
+    keyLight.shadow.mapSize.height = 1024;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    fillLight.position.set(-7, 4, -5);
+    scene.add(fillLight);
+
+    const plantLight = new THREE.PointLight(0x22c55e, 0.4, 6);
+    plantLight.position.set(0, 1.8, 1.2);
+    scene.add(plantLight);
+
+    const pumpGlow = new THREE.PointLight(0xea580c, 0.35, 4);
+    pumpGlow.position.set(2.8, -1.2, 0.3);
+    scene.add(pumpGlow);
+
+    // 2. Ground Grid & Reflection
+    const gridHelper = new THREE.GridHelper(14, 28, 0x22222a, 0x111116);
+    gridHelper.position.y = -2.02;
+    scene.add(gridHelper);
+
+    const floorGeo = new THREE.PlaneGeometry(24, 24);
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x040406,
+      roughness: 0.8,
+      metalness: 0.2
+    });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -2.03;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // 3. Master Hydroponics Model Group
+    modelGroup = new THREE.Group();
+    scene.add(modelGroup);
+
+    buildStandFrame();
+    buildGrowthChannels();
+    buildReservoirBucket();
+    buildPlumbingAndRiser();
+    buildESP32Module();
+    buildWaterParticles();
+  }
+
+  /* 4x4x2 ft Rectangular Steel Stand Frame */
+  function buildStandFrame() {
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: 0x1a1e24,
+      roughness: 0.35,
+      metalness: 0.75
+    });
+
+    const pipeRadius = 0.045; // 20 mm square-equivalent tube
+
+    function createColumn(x, z) {
+      const geo = new THREE.BoxGeometry(pipeRadius * 2, 4.0, pipeRadius * 2);
+      const col = new THREE.Mesh(geo, frameMat);
+      col.position.set(x, 0, z);
+      col.castShadow = true;
+      col.receiveShadow = true;
+      modelGroup.add(col);
+    }
+
+    function createBeam(x1, y1, z1, x2, y2, z2) {
+      const p1 = new THREE.Vector3(x1, y1, z1);
+      const p2 = new THREE.Vector3(x2, y2, z2);
+      const dist = p1.distanceTo(p2);
+      const geo = new THREE.BoxGeometry(pipeRadius * 2, pipeRadius * 2, dist);
+      const beam = new THREE.Mesh(geo, frameMat);
+      beam.position.copy(p1.clone().add(p2).multiplyScalar(0.5));
+      beam.lookAt(p2);
+      beam.castShadow = true;
+      modelGroup.add(beam);
+    }
+
+    // 4 Corner Posts (Width 4.0, Depth 2.0 -> x in [-2, 2], z in [-1, 1])
+    createColumn(-2.0, -1.0);
+    createColumn(-2.0, 1.0);
+    createColumn(2.0, -1.0);
+    createColumn(2.0, 1.0);
+
+    // Top Rectangle (y = 2.0)
+    createBeam(-2.0, 2.0, -1.0, 2.0, 2.0, -1.0);
+    createBeam(-2.0, 2.0, 1.0, 2.0, 2.0, 1.0);
+    createBeam(-2.0, 2.0, -1.0, -2.0, 2.0, 1.0);
+    createBeam(2.0, 2.0, -1.0, 2.0, 2.0, 1.0);
+
+    // Bottom Base Rectangle (y = -2.0)
+    createBeam(-2.0, -2.0, -1.0, 2.0, -2.0, -1.0);
+    createBeam(-2.0, -2.0, 1.0, 2.0, -2.0, 1.0);
+    createBeam(-2.0, -2.0, -1.0, -2.0, -2.0, 1.0);
+    createBeam(2.0, -2.0, -1.0, 2.0, -2.0, 1.0);
+
+    // 4 Tier Horizontal Pipe Support Cross-Bars (Left & Right sides)
+    const tierY = [1.35, 0.45, -0.45, -1.35];
+    tierY.forEach(y => {
+      createBeam(-2.0, y, -1.0, -2.0, y, 1.0);
+      createBeam(2.0, y, -1.0, 2.0, y, 1.0);
+
+      // Pipe Saddle Support Brackets
+      [-2.0, 2.0].forEach(x => {
+        const saddleGeo = new THREE.BoxGeometry(pipeRadius * 2.2, 0.12, pipeRadius * 2.2);
+        const saddle1 = new THREE.Mesh(saddleGeo, frameMat);
+        saddle1.position.set(x, y + 0.06, 0.85);
+        modelGroup.add(saddle1);
+
+        const saddle2 = new THREE.Mesh(saddleGeo, frameMat);
+        saddle2.position.set(x, y + 0.06, -0.85);
+        modelGroup.add(saddle2);
+      });
+    });
+  }
+
+  /* 4 Horizontal 3-Inch PVC Growth Pipes in Zigzag Layout */
+  function buildGrowthChannels() {
+    const pvcMat = new THREE.MeshStandardMaterial({
+      color: 0xdae0e8,
+      roughness: 0.28,
+      metalness: 0.08
+    });
+
+    const capMat = new THREE.MeshStandardMaterial({
+      color: 0xb5bcc7,
+      roughness: 0.35,
+      metalness: 0.15
+    });
+
+    const cupMat = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.55
+    });
+
+    const leafMat = new THREE.MeshStandardMaterial({
+      color: 0x22c55e,
+      roughness: 0.35
+    });
+
+    const pipeLength = 3.92;
+    const pipeOuterR = 0.095; // 3-inch PVC scale
+
+    // 4 tiers in vertical zigzag:
+    // Tier 1: Front (z = 0.85)
+    // Tier 2: Back  (z = -0.85)
+    // Tier 3: Front (z = 0.85)
+    // Tier 4: Back  (z = -0.85)
+    const tiers = [
+      { y: 1.35, z: 0.85, rotZ: 0.008 },
+      { y: 0.45, z: -0.85, rotZ: -0.008 },
+      { y: -0.45, z: 0.85, rotZ: 0.008 },
+      { y: -1.35, z: -0.85, rotZ: -0.008 }
+    ];
+
+    tiers.forEach((tData) => {
+      // Pipe Cylinder
+      const pipeGeo = new THREE.CylinderGeometry(pipeOuterR, pipeOuterR, pipeLength, 32);
+      const pipeMesh = new THREE.Mesh(pipeGeo, pvcMat);
+      pipeMesh.rotation.z = Math.PI / 2 + tData.rotZ;
+      pipeMesh.position.set(0, tData.y, tData.z);
+      pipeMesh.castShadow = true;
+      pipeMesh.receiveShadow = true;
+      modelGroup.add(pipeMesh);
+
+      // End Caps
+      const capGeo = new THREE.CylinderGeometry(pipeOuterR * 1.04, pipeOuterR * 1.04, 0.08, 32);
+      const leftCap = new THREE.Mesh(capGeo, capMat);
+      leftCap.rotation.z = Math.PI / 2 + tData.rotZ;
+      leftCap.position.set(-pipeLength / 2, tData.y - tData.rotZ * (pipeLength / 2), tData.z);
+      modelGroup.add(leftCap);
+
+      const rightCap = new THREE.Mesh(capGeo, capMat);
+      rightCap.rotation.z = Math.PI / 2 + tData.rotZ;
+      rightCap.position.set(pipeLength / 2, tData.y + tData.rotZ * (pipeLength / 2), tData.z);
+      modelGroup.add(rightCap);
+
+      // 5 Net Grow Cups per Tier (20 Plants Total)
+      const cupPositions = [-1.4, -0.7, 0.0, 0.7, 1.4];
+      cupPositions.forEach(cx => {
+        const cy = tData.y + tData.rotZ * cx + pipeOuterR * 0.72;
+
+        // Net Cup Collar
+        const netGeo = new THREE.CylinderGeometry(0.045, 0.035, 0.075, 16);
+        const netMesh = new THREE.Mesh(netGeo, cupMat);
+        netMesh.position.set(cx, cy, tData.z);
+        modelGroup.add(netMesh);
+
+        // Plant Sprout
+        const stemGeo = new THREE.CylinderGeometry(0.005, 0.006, 0.07, 8);
+        const stem = new THREE.Mesh(stemGeo, leafMat);
+        stem.position.set(cx, cy + 0.045, tData.z);
+        modelGroup.add(stem);
+
+        const leafGeo = new THREE.SphereGeometry(0.026, 8, 8);
+        leafGeo.scale(1.8, 0.4, 0.9);
+
+        const leaf1 = new THREE.Mesh(leafGeo, leafMat);
+        leaf1.position.set(cx - 0.02, cy + 0.075, tData.z);
+        leaf1.rotation.z = 0.45;
+        modelGroup.add(leaf1);
+
+        const leaf2 = new THREE.Mesh(leafGeo, leafMat);
+        leaf2.position.set(cx + 0.02, cy + 0.075, tData.z);
+        leaf2.rotation.z = -0.45;
+        modelGroup.add(leaf2);
+      });
+    });
+  }
+
+  /* Reservoir Bucket & Submersible Pump (Right-Side Floor Position) */
+  function buildReservoirBucket() {
+    const bucketMat = new THREE.MeshStandardMaterial({
+      color: 0x475569,
+      roughness: 0.38,
+      metalness: 0.12
+    });
+
+    const waterMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      transparent: true,
+      opacity: 0.65,
+      roughness: 0.1
+    });
+
+    const pumpMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.45,
+      metalness: 0.3
+    });
+
+    const bx = 2.8;
+    const by = -1.2;
+    const bz = 0.3;
+
+    // Bucket Body (Tapered Bucket: Top R=0.48, Bottom R=0.38, Height=0.92)
+    const bucketGeo = new THREE.CylinderGeometry(0.48, 0.38, 0.92, 32, 1, true);
+    const bucket = new THREE.Mesh(bucketGeo, bucketMat);
+    bucket.position.set(bx, by, bz);
+    bucket.castShadow = true;
+    modelGroup.add(bucket);
+
+    // Bucket Bottom
+    const botGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.04, 32);
+    const bottom = new THREE.Mesh(botGeo, bucketMat);
+    bottom.position.set(bx, by - 0.45, bz);
+    modelGroup.add(bottom);
+
+    // Water Surface Disc inside bucket
+    const waterGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.02, 32);
+    const waterDisc = new THREE.Mesh(waterGeo, waterMat);
+    waterDisc.position.set(bx, by + 0.28, bz);
+    modelGroup.add(waterDisc);
+
+    // Steel Handle
+    const handleGeo = new THREE.TorusGeometry(0.46, 0.012, 8, 32, Math.PI);
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.9, roughness: 0.2 });
+    const handle = new THREE.Mesh(handleGeo, handleMat);
+    handle.rotation.x = -Math.PI / 2;
+    handle.position.set(bx, by + 0.42, bz);
+    modelGroup.add(handle);
+
+    // Submersible Pump resting at bucket base
+    const pumpGeo = new THREE.BoxGeometry(0.22, 0.18, 0.22);
+    const pump = new THREE.Mesh(pumpGeo, pumpMat);
+    pump.position.set(bx, by - 0.32, bz);
+    modelGroup.add(pump);
+
+    // Temperature Probe wire submerged in bucket
+    const probeGeo = new THREE.CylinderGeometry(0.01, 0.01, 0.55, 8);
+    const probeMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
+    const probe = new THREE.Mesh(probeGeo, probeMat);
+    probe.position.set(bx - 0.18, by + 0.15, bz);
+    modelGroup.add(probe);
+  }
+
+  /* Wavy Orange Supply Riser Pipe & Inter-tier Plumbing */
+  function buildPlumbingAndRiser() {
+    const orangeMat = new THREE.MeshStandardMaterial({
+      color: 0xf97316,
+      roughness: 0.32,
+      metalness: 0.15
+    });
+
+    const hoseMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.3,
+      transparent: true,
+      opacity: 0.8
+    });
+
+    // 1. Wavy Orange Supply Riser (riser_pipe_L1_supply)
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(2.8, -1.2, 0.3),
+      new THREE.Vector3(2.6, -0.6, 0.5),
+      new THREE.Vector3(2.35, 0.1, 0.65),
+      new THREE.Vector3(2.5, 0.8, 0.75),
+      new THREE.Vector3(2.0, 1.35, 0.85)
+    ]);
+    const riserGeo = new THREE.TubeGeometry(curve, 48, 0.024, 16, false);
+    const riserMesh = new THREE.Mesh(riserGeo, orangeMat);
+    modelGroup.add(riserMesh);
+
+    // 2. Inter-tier Transfer Loops (U-bends)
+    function createLoop(p1, p2, ctrl) {
+      const c = new THREE.QuadraticBezierCurve3(p1, ctrl, p2);
+      const g = new THREE.TubeGeometry(c, 24, 0.022, 12, false);
+      return new THREE.Mesh(g, hoseMat);
+    }
+
+    // Tier 1 (front right) to Tier 2 (back left) via left loop
+    const loop1 = createLoop(
+      new THREE.Vector3(-1.96, 1.35, 0.85),
+      new THREE.Vector3(-1.96, 0.45, -0.85),
+      new THREE.Vector3(-2.35, 0.9, 0.0)
+    );
+    modelGroup.add(loop1);
+
+    // Tier 2 (back right) to Tier 3 (front right) via right loop
+    const loop2 = createLoop(
+      new THREE.Vector3(1.96, 0.45, -0.85),
+      new THREE.Vector3(1.96, -0.45, 0.85),
+      new THREE.Vector3(2.35, 0.0, 0.0)
+    );
+    modelGroup.add(loop2);
+
+    // Tier 3 (front left) to Tier 4 (back left) via left loop
+    const loop3 = createLoop(
+      new THREE.Vector3(-1.96, -0.45, 0.85),
+      new THREE.Vector3(-1.96, -1.35, -0.85),
+      new THREE.Vector3(-2.35, -0.9, 0.0)
+    );
+    modelGroup.add(loop3);
+
+    // 3. Straight Horizontal Drain Hose from Tier 4 into Bucket
+    const drainCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(1.96, -1.35, -0.85),
+      new THREE.Vector3(2.3, -1.35, -0.3),
+      new THREE.Vector3(2.65, -1.15, 0.2)
+    ]);
+    const drainGeo = new THREE.TubeGeometry(drainCurve, 24, 0.025, 12, false);
+    const drainMesh = new THREE.Mesh(drainGeo, hoseMat);
+    modelGroup.add(drainMesh);
+  }
+
+  /* ESP32 Controller & DuPont Sensor Wiring */
+  function buildESP32Module() {
+    const pcbMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.2 });
+
+    // ESP32 NodeMCU Board mounted to upper upright
+    const pcbGeo = new THREE.BoxGeometry(0.18, 0.015, 0.32);
+    const pcb = new THREE.Mesh(pcbGeo, pcbMat);
+    pcb.position.set(-1.8, 1.85, 0.85);
+    modelGroup.add(pcb);
+
+    const shieldGeo = new THREE.BoxGeometry(0.12, 0.02, 0.16);
+    const shield = new THREE.Mesh(shieldGeo, metalMat);
+    shield.position.set(-1.8, 1.87, 0.87);
+    modelGroup.add(shield);
+
+    // Capacitive Moisture Sensor in Tier 1 Cup 1
+    const probeGeo = new THREE.BoxGeometry(0.015, 0.14, 0.035);
+    const probeMat = new THREE.MeshStandardMaterial({ color: 0xef4444 });
+    const probe = new THREE.Mesh(probeGeo, probeMat);
+    probe.position.set(-1.4, 1.45, 0.85);
+    modelGroup.add(probe);
+
+    // Sensor Jumper Wire
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+    const wireCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.8, 1.85, 0.85),
+      new THREE.Vector3(-1.6, 1.65, 0.9),
+      new THREE.Vector3(-1.4, 1.52, 0.85)
+    ]);
+    const wireGeo = new THREE.TubeGeometry(wireCurve, 16, 0.008, 8, false);
+    const wire = new THREE.Mesh(wireGeo, wireMat);
+    modelGroup.add(wire);
+  }
+
+  /* Water Circulation Animated Particles */
+  function buildWaterParticles() {
+    const particleCount = 60;
+    const pGeo = new THREE.SphereGeometry(0.016, 8, 8);
+    const pMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+    waterParticles = [];
+    for (let i = 0; i < particleCount; i++) {
+      const mesh = new THREE.Mesh(pGeo, pMat);
+      mesh.position.set(0, -10, 0);
+      modelGroup.add(mesh);
+      waterParticles.push({
+        mesh: mesh,
+        progress: (i / particleCount),
+        speed: 0.0035 + Math.random() * 0.0015
+      });
+    }
+  }
+
+  function animate(time) {
+    requestAnimationFrame(animate);
+
+    if (controls) controls.update();
+
+    // Cinematic Video Auto-Orbit
+    if (isPlaying && currentView === 'orbit') {
+      orbitTime += 0.007;
+      const angle = (orbitTime % (Math.PI * 2));
+      const radius = 7.2;
+      camera.position.x = Math.sin(angle) * radius;
+      camera.position.z = Math.cos(angle) * radius;
+      camera.position.y = 2.0 + Math.sin(angle * 2) * 0.6;
+      camera.lookAt(0.3, 0.1, 0);
+
+      const progress = (orbitTime % (Math.PI * 2)) / (Math.PI * 2);
+      updateVideoScrubber(progress);
+    } else if (currentView !== 'manual') {
+      camera.position.lerp(new THREE.Vector3(targetCamPos.x, targetCamPos.y, targetCamPos.z), 0.05);
+      if (controls) {
+        controls.target.lerp(new THREE.Vector3(targetLookAt.x, targetLookAt.y, targetLookAt.z), 0.05);
+      }
+    }
+
+    // Water Circulation Particle Animation
+    if (isWaterFlowing && waterParticles.length > 0) {
+      const tierLength = 3.92;
+      waterParticles.forEach(p => {
+        p.progress += p.speed;
+        if (p.progress > 1) p.progress = 0;
+
+        const globalProg = p.progress * 4;
+        const tier = Math.floor(globalProg);
+        const subProg = globalProg - tier;
+
+        const tY = [1.35, 0.45, -0.45, -1.35][tier];
+        const tZ = [0.85, -0.85, 0.85, -0.85][tier];
+        const isForward = (tier % 2 === 0);
+
+        const px = isForward ? (tierLength / 2 - subProg * tierLength) : (-tierLength / 2 + subProg * tierLength);
+        p.mesh.position.set(px, tY - 0.02, tZ);
+      });
+    }
+
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
+    }
+  }
+
+  function setupUI() {
+    // 1. Play / Pause Toggle
+    const playBtn = document.getElementById('btnVideoPlay');
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playBtn.innerHTML = isPlaying
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> Pause 3D Video'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg> Play 3D Video';
+      });
+    }
+
+    // 2. Camera Preset Views
+    const presetPills = document.querySelectorAll('.cam-preset-btn');
+    presetPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const view = pill.getAttribute('data-view');
+        currentView = view;
+        setActivePresetBtn(view);
+
+        if (view === 'orbit') {
+          isPlaying = true;
+          if (controls) controls.target.set(0.3, 0.1, 0);
+        } else if (PRESETS[view]) {
+          isPlaying = false;
+          targetCamPos = { ...PRESETS[view] };
+          targetLookAt = { x: PRESETS[view].tx, y: PRESETS[view].ty, z: PRESETS[view].tz };
+        }
+      });
+    });
+
+    // 3. Water Circulation Flow Toggle
+    const waterBtn = document.getElementById('btnToggleWaterFlow');
+    if (waterBtn) {
+      waterBtn.addEventListener('click', () => {
+        isWaterFlowing = !isWaterFlowing;
+        waterParticles.forEach(wp => { wp.mesh.visible = isWaterFlowing; });
+        waterBtn.classList.toggle('active', isWaterFlowing);
+      });
+    }
+
+    // 4. Mode Tabs: 3D Video vs SolidWorks CAD Screenshot
+    const btnTab3D = document.getElementById('btnTab3DVideo');
+    const btnTabCAD = document.getElementById('btnTabCadPhoto');
+    const threeWrapper = document.getElementById('threeVideoWrapper');
+    const photoWrapper = document.getElementById('staticCadPhotoWrapper');
+
+    function switchTo3DVideo() {
+      if (threeWrapper && photoWrapper) {
+        threeWrapper.style.display = 'block';
+        photoWrapper.style.display = 'none';
+        if (btnTab3D) btnTab3D.classList.add('active');
+        if (btnTabCAD) btnTabCAD.classList.remove('active');
+        isPlaying = true;
+        forceResize();
+        setTimeout(forceResize, 50);
+      }
+    }
+
+    function switchToCADScreenshot() {
+      if (threeWrapper && photoWrapper) {
+        threeWrapper.style.display = 'none';
+        photoWrapper.style.display = 'flex';
+        if (btnTabCAD) btnTabCAD.classList.add('active');
+        if (btnTab3D) btnTab3D.classList.remove('active');
+      }
+    }
+
+    if (btnTab3D) btnTab3D.addEventListener('click', switchTo3DVideo);
+    if (btnTabCAD) btnTabCAD.addEventListener('click', switchToCADScreenshot);
+
+    window.show3DVideoMode = switchTo3DVideo;
+    window.showCADScreenshotMode = switchToCADScreenshot;
+
+    // 5. Fullscreen Toggle with Complete Multi-Frame Resize & Vendor Prefixes
+    const fsBtn = document.getElementById('btnVideoFullscreen');
+    const videoCard = document.querySelector('.cad-video-showcase-card') || document.querySelector('.hero-cad-card');
+
+    function isFsActive() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+    }
+
+    function toggleFullscreen() {
+      if (!videoCard) return;
+      if (!isFsActive()) {
+        const req = videoCard.requestFullscreen || videoCard.webkitRequestFullscreen || videoCard.mozRequestFullScreen || videoCard.msRequestFullscreen;
+        if (req) {
+          req.call(videoCard).catch(() => {});
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+        if (exit) {
+          exit.call(document).catch(() => {});
+        }
+      }
+    }
+
+    if (fsBtn && videoCard) {
+      fsBtn.addEventListener('click', toggleFullscreen);
+    }
+
+    function onFullscreenChange() {
+      const isFs = isFsActive();
+      if (fsBtn) {
+        if (isFs) {
+          fsBtn.innerHTML = '✕ Exit Fullscreen';
+          fsBtn.classList.add('active');
+          fsBtn.setAttribute('title', 'Exit Fullscreen View');
+        } else {
+          fsBtn.innerHTML = '⛶ Fullscreen';
+          fsBtn.classList.remove('active');
+          fsBtn.setAttribute('title', 'Fullscreen View');
+        }
+      }
+
+      forceResize();
+      setTimeout(forceResize, 50);
+      setTimeout(forceResize, 150);
+      setTimeout(forceResize, 300);
+      setTimeout(forceResize, 600);
+    }
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(ev => {
+      document.addEventListener(ev, onFullscreenChange);
+    });
+  }
+
+  function setActivePresetBtn(view) {
+    const presetPills = document.querySelectorAll('.cam-preset-btn');
+    presetPills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-view') === view);
+    });
+  }
+
+  function updateVideoScrubber(progress) {
+    const bar = document.getElementById('videoScrubberProgress');
+    const timeLabel = document.getElementById('videoTimecode');
+    if (bar) {
+      bar.style.width = (progress * 100).toFixed(1) + '%';
+    }
+    if (timeLabel) {
+      const curSec = Math.floor(progress * ORBIT_CYCLE_SECONDS);
+      const totalSec = ORBIT_CYCLE_SECONDS;
+      const curStr = curSec < 10 ? '0' + curSec : '' + curSec;
+      const totStr = totalSec < 10 ? '0' + totalSec : '' + totalSec;
+      timeLabel.textContent = `00:${curStr} / 00:${totStr}`;
+    }
+  }
+
+  function showFallback(container) {
+    const photoWrapper = document.getElementById('staticCadPhotoWrapper');
+    const threeWrapper = document.getElementById('threeVideoWrapper');
+    const btnTab3D = document.getElementById('btnTab3DVideo');
+    const btnTabCAD = document.getElementById('btnTabCadPhoto');
+    if (photoWrapper && threeWrapper) {
+      threeWrapper.style.display = 'none';
+      photoWrapper.style.display = 'flex';
+      if (btnTabCAD) btnTabCAD.classList.add('active');
+      if (btnTab3D) btnTab3D.classList.remove('active');
+    }
+  }
+
+  function setupControls() {}
+
+  // Global export
+  window.SmartHydro3D = {
+    forceResize: forceResize
+  };
+})();
+
+
+</script>
+</body>
+</html>
